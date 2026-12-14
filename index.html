@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b16">
+<meta name="description" content="從《飢餓遊戲》的三個場景，討論誰能訂規則、誰必須承擔後果。">
+<title>都城為什麼要全國直播？</title>
+<style>
+:root{
+  color-scheme:dark;--ink:#f5ecd8;--muted:#c0bcaa;--dim:#aaa896;--ground:#171b16;--band:#21261e;
+  --panel:#252a21;--edge:#484b3c;--amber:#ffc87c;--rust:#dc745e;--night:#151912;--soft:#e3a9a0;
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;min-width:300px;background:var(--ground);color:var(--ink);font-size:1.075rem}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+[hidden]{display:none!important}
+.shell{max-width:1320px;margin:auto;padding-inline:clamp(20px,5.6vw,84px)}
+.mast{background:#171b16;border-bottom:1px solid var(--edge)}
+.mast .shell{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:76px}
+.identity{display:flex;align-items:center;gap:.7rem;font-size:.98rem;font-weight:700;letter-spacing:.06em}
+.identity-mark{width:29px;height:23px;display:inline-block;position:relative;border:1px solid #9b7b59;flex:none}
+.identity-mark:before{content:"";position:absolute;left:5px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--rust)}
+.identity-mark:after{content:"";position:absolute;right:4px;top:5px;height:9px;width:7px;border-block:1px solid #9b7b59}
+.mast .tools{display:flex;gap:.42rem}
+.subtle,.outline,.chip{background:transparent;border:1px solid var(--edge);border-radius:5px;padding:.52rem .82rem;font-size:.9rem;white-space:nowrap}
+.subtle:hover,.outline:hover,.chip:hover{border-color:var(--amber);color:var(--amber)}
+nav{border-bottom:1px solid var(--edge);background:#191e17}
+.steps{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:thin;padding-block:.6rem}
+.steps button{background:none;border:1px solid transparent;color:var(--muted);padding:.55rem .72rem;border-radius:5px;white-space:nowrap;font-size:.9rem}
+.steps button:hover{color:var(--ink)}
+.steps button[aria-current]{color:var(--amber);background:#322c1e;border-color:#65533b}
+main{min-height:min(64vh,630px);padding-block:clamp(28px,5vw,70px) 34px}
+.stage.enter{animation:enter .24s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--amber);font-weight:700;letter-spacing:.12em;font-size:.9rem;margin:0 0 1rem}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.7rem,5.9vw,5.7rem);line-height:1.13;letter-spacing:-.035em;margin-bottom:1rem}
+h1 span{color:var(--amber);display:block}
+h2{font-size:clamp(2rem,4.3vw,3.8rem);line-height:1.16;letter-spacing:-.025em;margin-bottom:.9rem}
+h3{font-size:clamp(1.2rem,2.4vw,1.9rem);margin-bottom:.48rem;line-height:1.25}
+.lead{font-size:clamp(1rem,1.85vw,1.32rem);line-height:1.65;color:var(--muted);margin-bottom:1.25rem}
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(22px,4vw,58px);align-items:center}
+.hero .dialog{font-size:clamp(1.18rem,2.35vw,1.8rem);line-height:1.65;min-height:5.6rem;margin:1.5rem 0 0}
+.question{color:var(--amber);margin-top:.2rem;font-weight:800}
+.primary{background:var(--amber);color:#201810;border:1px solid var(--amber);border-radius:5px;padding:.68rem 1.15rem;font-weight:800;text-align:center}
+.primary:hover{background:#ffe1aa}
+.firstline{display:block}
+.art{overflow:hidden;position:relative;min-height:390px;background:radial-gradient(ellipse at 50% 105%,#554430,#2d2d20 36%,#181c16 77%);border:1px solid #56513f}
+.art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#fff2 5px,transparent 6px);opacity:.24;pointer-events:none}
+.art .frame{position:absolute;inset:6%;border:1px solid #a3886055}
+.art .frame i{position:absolute;width:21px;height:21px;border:2px solid #bc9a70}
+.art i:nth-child(1){top:-1px;left:-1px;border-right:0;border-bottom:0}
+.art i:nth-child(2){top:-1px;right:-1px;border-left:0;border-bottom:0}
+.art i:nth-child(3){bottom:-1px;left:-1px;border-right:0;border-top:0}
+.art i:nth-child(4){bottom:-1px;right:-1px;border-left:0;border-top:0}
+.art .lamp{position:absolute;inset:7% 10% 9%;clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);background:linear-gradient(#e5b57510,#e5b57548)}
+.art .slip{width:43%;aspect-ratio:2.05;position:absolute;left:28%;top:46%;background:linear-gradient(165deg,#f0d8ac,#c59966);transform:rotate(-13deg);box-shadow:8px 19px 17px #17170c87;display:grid;place-items:center}
+.art .slip:before{content:"";width:72%;height:4px;border-block:1px solid #553a26a6}
+.art .live{position:absolute;top:10%;left:10%;color:#faebd9;font:700 .86rem ui-monospace,monospace;letter-spacing:.12em;display:flex;align-items:center;gap:.45rem}
+.art .live:before{content:"";width:.55rem;height:.55rem;background:var(--rust);border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.card{border:1px solid var(--edge);border-top:2px solid #9c805d;background:var(--panel);padding:clamp(16px,2.3vw,30px);border-radius:3px}
+.card p{color:var(--muted);line-height:1.55}
+.card p:last-child{margin-bottom:0}
+.card .option{font:700 2.4rem ui-monospace,monospace;color:var(--amber);margin-bottom:1.05rem}
+.en-note{font-family:system-ui,sans-serif;font-size:.95rem;display:block;margin-top:.5rem;color:var(--dim)}
+.tally{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:1.4rem}
+.count{font:700 1.42rem ui-monospace,monospace;color:var(--ink);white-space:nowrap}
+.tally .primary{padding:.55rem .8rem}
+.row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.actionline{margin-top:1.15rem}
+.scene-menu{margin-bottom:1rem}
+.chip[aria-pressed=true]{background:var(--amber);color:#241b12;border-color:var(--amber);font-weight:750}
+.scene-box{background:var(--panel);border:1px solid var(--edge);padding:clamp(18px,2.8vw,34px);border-left:3px solid var(--amber)}
+.scene-box p{margin-bottom:.42rem}
+.scene-box .scene-question{font-size:1.2rem;font-weight:750;color:var(--amber);margin-top:.9rem}
+.extra{margin-top:1.15rem;border:1px solid var(--edge);background:#211f18;padding:1.1rem 1.25rem;border-radius:5px}
+.extra p:last-child{margin-bottom:0}
+.role-open{text-align:left;display:block;width:100%;height:100%;font-weight:800;background:#272d24;border:1px solid var(--edge);border-top:2px solid #9c805d;padding:1rem 1.1rem;border-radius:4px}
+.role-open:hover,.role-open[aria-expanded=true]{border-color:#a58560}
+.role-open[aria-expanded=true]{background:#3a3122;color:var(--amber)}
+.role-open span{display:block;font-weight:500;font-size:.9rem;margin-top:.45rem;color:var(--muted)}
+.role-wrap{border-bottom:1px solid var(--edge);padding-bottom:.7rem}
+.role-wrap p{color:var(--ink);line-height:1.6;padding:.72rem .25rem .15rem;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:1.05rem}
+.clockbox{padding:1.1rem;background:#23251c;border:1px solid var(--edge);align-self:start;border-radius:4px}
+.clockbox label{display:block;font-weight:750;font-size:.97rem;color:var(--muted)}
+.clock{font:700 clamp(2.25rem,4vw,3.2rem) ui-monospace,monospace;color:var(--amber);margin:.48rem 0 .8rem}
+.clockbox .row{gap:.45rem}
+.notes{margin-top:1.15rem}
+.notes summary{cursor:pointer;color:var(--amber);font-weight:700}
+.notes ul{padding-left:1.3rem;line-height:1.7;margin-bottom:0}
+.english{font-size:clamp(1.5rem,3.1vw,2.6rem);font-family:system-ui,sans-serif;font-weight:700;color:var(--amber);line-height:1.3;margin:.4rem 0 .6rem}
+.results{margin-top:1.3rem;border:1px solid var(--edge);background:#20251d;border-radius:4px;padding:1rem 1.2rem}
+.result-row{display:grid;grid-template-columns:minmax(155px,1fr) minmax(185px,1.5fr);gap:.55rem 1rem;align-items:center;padding:.8rem 0}
+.result-row+.result-row{border-top:1px solid var(--edge)}
+.result-label{font-weight:750}
+.barstack{display:grid;gap:.35rem}
+.barline{display:grid;grid-template-columns:2.5rem 1fr 2.25rem;gap:.5rem;align-items:center;font-size:.9rem}
+.rail{background:#3a4034;height:9px;border-radius:3px;overflow:hidden}
+.rail span{display:block;height:100%;background:#c6a18b;border-radius:3px}
+.barline:nth-child(2) .rail span{background:var(--amber)}
+.result-hint{font-size:.93rem;color:var(--muted);margin:.35rem 0 0}
+.exit-lines{font-size:clamp(1.08rem,2vw,1.35rem);line-height:1.8;margin-bottom:0}
+.foot{border-top:1px solid var(--edge);background:var(--ground)}
+.foot .shell{padding-block:.9rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.progress{font:700 .92rem ui-monospace,monospace;color:var(--dim);white-space:nowrap}
+.status{color:var(--amber);font-size:.93rem;min-height:1.5em;margin-bottom:0}
+dialog{border:1px solid var(--edge);border-radius:5px;padding:1.4rem;background:var(--panel);color:var(--ink);max-width:calc(100% - 32px)}
+dialog::backdrop{background:#050703b3}
+dialog p{color:var(--muted)}
+@media(max-width:850px){.art{min-height:325px}.hero{gap:1.2rem}.layout{grid-template-columns:1fr}.clockbox{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem}.clock{margin:0}.layout .clockbox{grid-row:1}.clockbox .row{margin-left:auto}}
+@media(max-width:600px){
+ .mast .shell{min-height:62px}.identity{font-size:.84rem;letter-spacing:.01em}.identity-mark{width:25px}.tools button,.foot button{font-size:.82rem;padding:.52rem .62rem}
+ .hero,.cards{grid-template-columns:1fr}.hero h1{font-size:clamp(2.65rem,10.5vw,4rem)}.hero .dialog{min-height:0;margin:1rem 0}
+ .art{min-height:205px;grid-row:2}.card .option{font-size:1.35rem;margin-bottom:.4rem}.card{padding:1rem}
+ .result-row{grid-template-columns:1fr}.tally{margin-top:.75rem}.clockbox .row{margin-left:0}.role-wrap{padding-bottom:.2rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+:root{
+  --ground:#171410;--band:#201a15;--panel:#251e18;--edge:#544132;
+  --ink:#f8eddb;--muted:#cfbfaa;--dim:#b5a28d;--amber:#ffc47d;--rust:#ed825e;
+  --velocity:cubic-bezier(.2,.75,.22,1);
+}
+body{background:radial-gradient(ellipse at 76% 4%,#382619 0%,transparent 44%),var(--ground);min-height:100svh;display:flex;flex-direction:column}
+.mast{background:#191510;border-color:#493729}
+.mast .shell{min-height:64px}
+.identity{letter-spacing:.055em}
+.identity-mark{border-radius:3px;border-color:#aa7950}
+nav{background:#201912;border-color:#523c2c}
+.steps{gap:.3rem;padding-block:.46rem}
+.steps button{position:relative;padding:.7rem .9rem;border-radius:0;font-weight:650}
+.steps button[aria-current]{background:#38291d;border-color:transparent;color:var(--amber)}
+.steps button[aria-current]::after{content:"";position:absolute;inset:auto .9rem 0;height:2px;background:var(--amber)}
+.timeline{height:2px;background:#2d231a}
+.timeline span{display:block;height:100%;width:16.6667%;background:linear-gradient(90deg,#e37655,#ffc47d);transition:width .45s var(--velocity)}
+main.shell{width:100%;min-height:0;padding-top:clamp(26px,4.4vw,60px);padding-bottom:clamp(26px,4vw,60px);flex:1}
+.stage{--motion-x:11px}
+.stage.from-back{--motion-x:-11px}
+.stage.enter,.scene-box.scene-enter,.role-wrap p:not([hidden]),.question:not([hidden]){animation:arrive .38s var(--velocity) both}
+@keyframes arrive{from{opacity:0;transform:translate(var(--motion-x,0),8px)}to{opacity:1;transform:none}}
+#lesson :is(h1,h2):focus{outline:none}
+.eyebrow{letter-spacing:.11em;font-size:.88rem;margin-bottom:.86rem}
+h2{max-width:1000px}
+.lead{max-width:900px}
+.hero{grid-template-columns:1fr .92fr;align-items:stretch;gap:clamp(22px,4.1vw,60px)}
+.hero-copy{align-self:center;padding-block:.55rem}
+.hero h1{margin-bottom:1.45rem}
+.hero .dialog{margin:1.1rem 0 0;min-height:0}
+.hero .firstline{font-weight:650}
+.hero .dialog button{margin-top:1rem}
+.hero .question{margin-top:.2rem;color:var(--amber)}
+.hero #hook-follow{margin-block:.35rem 0}
+.hero #cover-next{margin-top:1.1rem}
+.art{
+  min-height:clamp(370px,43vw,535px);border-color:#745339;
+  background:radial-gradient(ellipse at 54% 68%,#e58446 0%,#9e4e2e 35%,#472a1e 68%,#241a15 100%);
+  isolation:isolate;transition:background-color .4s var(--velocity)
+}
+.art:before{background:repeating-linear-gradient(0deg,transparent 0 4px,#140a0830 4px 5px);opacity:.8;z-index:2}
+.art .frame{z-index:3;border-color:#f4c58b63}
+.art .frame i{border-color:#f3c79d}
+.art .lamp{background:linear-gradient(#ffc98f08,#ffc88c48);inset:0 0 1%;transform:translateX(4%)}
+.art .streak{position:absolute;inset:0;background:repeating-radial-gradient(circle at 62% 62%,transparent 0 43px,#ffcba52e 44px 45px);opacity:.60;mask-image:radial-gradient(ellipse at 60% 55%,#000, transparent 77%)}
+.art .slip{
+  z-index:3;width:59%;top:48%;left:22%;transform:rotate(-13deg);transition:transform .55s var(--velocity);
+  background:linear-gradient(145deg,#ffedc2,#e8b97b);box-shadow:15px 31px 37px #21110da8;
+}
+.art .slip::before{width:68%;height:13px;border-width:2px;opacity:.62}
+.art .slip::after{content:"";position:absolute;inset:8px;border:1px solid #93623570}
+.art .slip.is-revealed{transform:rotate(-6deg) translate(4%,-10%)}
+.art .live{z-index:4;border:1px solid #ffd2a180;border-radius:3px;padding:.43rem .58rem;background:#20150fc4}
+.art .slip-caption{position:absolute;left:10%;bottom:10%;z-index:3;color:#f9d9b3;font:600 .92rem ui-monospace,monospace;letter-spacing:.13em}
+.card{background:linear-gradient(155deg,#322419,#261e17);border-color:#614832;border-top-color:#9f704a;transition:background .2s,border-color .2s}
+.card.has-votes{border-top-color:var(--amber)}
+.card .option{font-size:1rem;color:#e2a76f;margin-bottom:1.4rem}
+.tally{border-top:1px solid #624a34;padding-top:.9rem;margin-top:1.22rem}
+.count{display:inline-block;font-size:1.65rem}
+.count.bump{animation:bump .28s var(--velocity)}
+@keyframes bump{45%{transform:translateY(-3px);color:var(--amber)}}
+.chip{border-color:#614832;padding:.61rem .9rem}
+.scene-box{border-color:#80593b;background:linear-gradient(115deg,#3a281c,#262018);min-height:140px;position:relative;overflow:hidden}
+.scene-box::after{content:"";position:absolute;pointer-events:none;inset:0 0 0 auto;width:29%;opacity:.32;background:repeating-linear-gradient(135deg,transparent 0 10px,#c58b5b22 10px 12px);mask-image:linear-gradient(90deg,transparent,#000)}
+.scene-box>*{position:relative;z-index:1}
+.extra{background:#271f17;border-color:#694b35}
+.extra summary,.notes summary{cursor:pointer;font-weight:800;color:var(--amber)}
+.extra[open] > :is(h3,p,div),.notes[open] ul{animation:arrive .26s var(--velocity) both}
+.role-open{background:#2c231a;border-color:#705139;border-top:2px solid #a4774d;height:auto;min-height:84px}
+.role-open[aria-expanded=true]{background:#452f1e;border-color:#bd8456}
+.role-wrap{border-bottom:0}
+.role-wrap p{background:#2a2118;border-left:2px solid #b47f50;padding:.85rem .8rem;margin-top:.45rem}
+.clockbox{background:#211a13;border-color:#664930}
+.clockbox.is-running{border-color:#d69a62}
+.results{background:#282018;border-color:#744f35}
+.rail{background:#4a3426}
+.rail span{transform-origin:left;animation:grow .66s var(--velocity) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.result-row+.result-row{border-color:#614632}
+.actionline button[data-undo]{border-color:#6a5038}
+.foot{position:sticky;bottom:0;z-index:8;background:#1c1713f5;backdrop-filter:blur(9px);border-color:#5c422d}
+.foot .shell{padding-block:.65rem}
+.foot #next{min-width:8rem}
+.foot .progress{color:#cbb598;text-align:center}
+.notice-zone{position:fixed;z-index:12;right:clamp(12px,3vw,42px);bottom:82px;margin:0;pointer-events:none}
+.status{margin:0;padding:.53rem .75rem;background:#332417;color:#ffd7a2;border:1px solid #96704c;border-radius:4px;box-shadow:0 6px 20px #0006;min-height:0}
+.status:empty{display:none}
+@media(max-width:800px){.hero{gap:1.1rem}.art{min-height:340px}}
+@media(max-width:600px){
+ .hero{display:flex;flex-direction:column}.hero .art{order:2;min-height:200px}
+ .hero .dialog{margin-top:.8rem}.hero h1{margin-bottom:1rem}
+ .steps button{padding:.55rem .62rem}.steps button[aria-current]::after{inset-inline:.62rem}
+ .card .option{margin-bottom:.6rem}.foot #next{min-width:0}
+ .foot .progress{font-size:.8rem}.status{font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media (min-width:801px) and (max-height:800px){
+  main.shell{padding-top:clamp(24px,4.2vh,36px);padding-bottom:clamp(20px,3.5vh,34px)}
+  .hero h1{font-size:clamp(3.3rem,9.2vh,4.4rem);margin-bottom:1rem}
+  .hero .art{min-height:clamp(300px,57vh,470px)}
+  .hero .dialog{margin-top:.7rem}
+}
+
+.hero{grid-template-columns:.9fr 1.1fr;align-items:center}
+.hero .art.recap-art{min-height:185px;max-width:440px}
+.hero .recap-art .slip{width:32%;left:55%;top:41%;box-shadow:8px 15px 22px #21110da8}
+.hero .recap-art .slip::before{height:7px;border-width:1px}
+.hero .recap-art .slip::after{inset:5px}
+.hero .recap-art .live{font-size:.73rem;top:14%;left:8%}
+.hero .recap-art .slip-caption{font-size:.73rem;bottom:14%;left:8%}
+.hero .recap-art .lamp{transform:translateX(24%)}
+.recap-board{min-width:0;background:linear-gradient(150deg,#39291d,#211a14);border:1px solid #8c6746;padding:clamp(16px,2.65vw,34px);box-shadow:0 16px 44px #0003}
+.recap-board h2{font-size:clamp(1.55rem,2.65vw,2.48rem);margin-bottom:.42rem}
+.recap-intro{font-size:1rem;margin-bottom:.85rem}
+.recap-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-bottom:1rem}
+.recap-menu .chip{padding:.51rem .32rem;font-size:.92rem}
+.recap-panel{min-height:168px;border-top:1px solid #755339;padding-top:1rem}
+.recap-panel h3{font-size:clamp(1.18rem,2vw,1.65rem);line-height:1.34;margin-bottom:.68rem}
+.recap-answer{border-left:2px solid var(--amber);padding:.26rem 0 .26rem .72rem;margin:.66rem 0 0;color:var(--ink);line-height:1.55}
+.recap-answer:not([hidden]),.recap-bridge:not([hidden]){animation:arrive .3s var(--velocity) both}
+.recap-actions{margin-top:.86rem}
+.recap-actions .primary{font-size:.91rem;padding:.52rem .88rem}
+.recap-bridge{border-top:1px solid #755339;padding-top:.8rem;margin:.88rem 0 0}
+.recap-bridge p{margin:0}
+.recap-bridge p+p{margin-top:.35rem}
+.recap-bridge .question{font-size:clamp(1.14rem,1.8vw,1.44rem)}
+.recap-bridge .lead{font-size:1rem}
+@media(max-width:800px){.hero{grid-template-columns:1fr 1.12fr}.recap-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .art.recap-art{min-height:130px}}
+@media(max-width:600px){.hero .art.recap-art{display:none}.hero .recap-board{width:100%}.recap-menu{grid-template-columns:repeat(4,minmax(0,1fr))}.recap-panel{min-height:147px}}
+</style>
+
+</head>
+<body>
+<header class="mast"><div class="shell">
+  <div class="identity"><span class="identity-mark" aria-hidden="true"></span>《飢餓遊戲》電影討論</div>
+  <div class="tools"><button class="subtle" id="fullscreen">全螢幕</button><button class="subtle" id="reset">重設</button></div>
+</div></header>
+<nav aria-label="課堂流程"><div class="shell steps" id="steps"></div><div class="timeline" aria-hidden="true"><span id="timeline-fill"></span></div></nav>
+<main class="shell" id="lesson">
+  <section class="stage hero" data-stage="0" aria-labelledby="cover">
+    <div class="hero-copy">
+      <p class="eyebrow">高一國際教育　第一節</p>
+      <h1 id="cover">都城為什麼<span>要全國直播？</span></h1>
+      <div class="art recap-art" aria-hidden="true"><div class="streak"></div><div class="lamp"></div><div class="slip" id="opening-slip"></div><span class="slip-caption">DISTRICT 12</span><div class="frame"><i></i><i></i><i></i><i></i></div><span class="live">ON AIR</span></div>
+    </div>
+    <section class="recap-board" aria-labelledby="recap-title">
+      <h2 id="recap-title">先回顧飢餓遊戲</h2>
+      <p class="lead recap-intro">先憑記憶回答，再點開重點。</p>
+      <div class="recap-menu" role="group" aria-label="選擇回顧主題">
+        <button class="chip" type="button" data-recap aria-pressed="true">起源</button>
+        <button class="chip" type="button" data-recap aria-pressed="false">抽籤</button>
+        <button class="chip" type="button" data-recap aria-pressed="false">勝出</button>
+        <button class="chip" type="button" data-recap aria-pressed="false">直播</button>
+      </div>
+      <div class="recap-panel">
+        <h3 id="recap-prompt" aria-live="polite">都城在什麼事件之後創辦飢餓遊戲？</h3>
+        <button class="outline" type="button" id="recap-reveal" aria-expanded="false" aria-controls="recap-answer">揭曉重點</button>
+        <p class="recap-answer" id="recap-answer" aria-live="polite" hidden></p>
+      </div>
+      <div class="recap-actions"><button type="button" class="primary" id="hook" aria-expanded="false" aria-controls="hook-question">接到開場提問</button></div>
+      <div class="recap-bridge" id="hook-question" hidden aria-live="polite">
+        <p>凱妮絲選擇代替妹妹。</p>
+        <p class="question">妹妹被抽中後，可以選擇不去嗎？</p>
+        <p class="lead">和旁邊的人說說看。誰有權決定兩姊妹有哪些選擇？</p>
+      </div>
+    </section>
+  </section>
+  <section class="stage" data-stage="1" aria-labelledby="poll1-title" hidden>
+    <p class="eyebrow">開場回顧與第一次投票　約 5 分鐘</p>
+    <h2 id="poll1-title">都城最想透過直播達成什麼？</h2>
+    <p class="lead">先舉手選一項。老師按「＋1」記票。想一幕電影，說說哪個細節讓你這樣選。</p>
+    <div class="cards" id="poll-0"></div>
+    <div class="row actionline"><button class="outline" data-undo="0">撤回上一票</button></div>
+  </section>
+  <section class="stage" data-stage="2" aria-labelledby="scene-title" hidden>
+    <p class="eyebrow">電影回顧與全班討論　8 分鐘</p>
+    <h2 id="scene-title">這三幕裡，誰能做決定？</h2>
+    <p class="lead">點開一幕，回想誰說了什麼、做了什麼。想想你記得的細節。</p>
+    <div class="row scene-menu" id="review-scenes" role="group" aria-label="回顧場景"></div>
+    <article id="scene-detail" class="scene-box" aria-live="polite"></article>
+    <details class="extra" id="what-if"><summary>如果都城取消直播？</summary>
+      <h3 class="actionline">假如抽籤照常進行，但都城取消全國直播。</h3>
+      <p>各區家庭還會害怕什麼？少了全國觀眾，都城少了什麼？</p>
+    </details>
+  </section>
+  <section class="stage" data-stage="3" aria-labelledby="roles-title" hidden>
+    <p class="eyebrow">小組討論與記錄　20 分鐘</p>
+    <h2 id="roles-title">同一幕，三種角度</h2>
+    <p class="lead">選一幕，先找一個電影細節，再逐一打開三種立場。</p>
+    <div class="layout">
+      <div>
+        <div class="row scene-menu" id="group-scenes" role="group" aria-label="小組選擇的場景"></div>
+        <div class="cards" id="role-content"></div>
+        <details class="notes" id="note-prompts"><summary>打開小組記錄提示</summary>
+          <ul>
+            <li><strong>電影證據</strong>　我們看到／聽到＿＿。</li>
+            <li><strong>觀點比較</strong>　都城觀眾可能覺得＿＿。各區家庭可能在意＿＿。</li>
+            <li><strong>權力與代價</strong>　＿＿可以決定＿＿。這個決定讓＿＿承擔＿＿。</li>
+          </ul>
+        </details>
+      </div>
+      <aside class="clockbox" aria-label="討論計時器">
+        <label for="clock">小組討論倒數</label>
+        <output id="clock" class="clock" role="timer">20:00</output>
+        <div class="row"><button class="outline" id="clock-toggle">開始</button><button class="outline" id="clock-reset">重設計時</button></div>
+      </aside>
+    </div>
+  </section>
+  <section class="stage" data-stage="4" aria-labelledby="share-title" hidden>
+    <p class="eyebrow">小組分享與全班收束　共 12 分鐘</p>
+    <h2 id="share-title">先說一句英文，再用中文說理由</h2>
+    <p class="lead">每組約 45 秒。選符合場景的一句英文，再用中文說明你們看到什麼，以及誰承擔後果。</p>
+    <div class="row scene-menu" id="share-scenes" role="group" aria-label="小組分享場景"></div>
+    <article class="scene-box" id="share-example" aria-live="polite"></article>
+    <details class="extra" id="close-discussion"><summary>全班追問　娛樂和控制，可以同時發生嗎？</summary>
+      <p class="actionline">有人等著看自己支持的參賽者，也有人正看著自己的家人在冒險。</p>
+      <p><strong>都城讓觀眾投入這場遊戲，對維持自己的權力有什麼幫助？</strong></p>
+    </details>
+  </section>
+  <section class="stage" data-stage="5" aria-labelledby="poll2-title" hidden>
+    <p class="eyebrow">再投票與離堂小卡</p>
+    <h2 id="poll2-title">你現在會怎麼解釋這場直播？</h2>
+    <p class="lead">再舉手選一項。票數有變化嗎？哪個電影細節讓你維持或改變看法？</p>
+    <div class="cards" id="poll-1"></div>
+    <div class="row actionline">
+      <button class="outline" data-undo="1">撤回上一票</button>
+      <button class="primary" id="compare" aria-expanded="false" aria-controls="comparison">比較兩次投票</button>
+    </div>
+    <div class="results" id="comparison" hidden></div>
+    <details class="extra" id="exit-ticket"><summary>打開離堂小卡</summary>
+      <div class="exit-lines actionline">
+        <div>我認為都城直播是為了＿＿。電影裡的＿＿支持我的看法。</div>
+        <div>在這場遊戲裡，＿＿有權決定＿＿，而＿＿必須承擔後果。</div>
+      </div>
+      <p class="lead actionline">下一節　如果糧食也由都城分配，各區家庭能自己選什麼？</p>
+    </details>
+  </section>
+</main>
+<footer class="foot"><div class="shell">
+  <button class="outline" id="prev">上一段</button>
+  <span class="progress" id="progress" aria-label="課堂進度"></span>
+  <button class="primary" id="next">下一段</button>
+</div></footer>
+<div class="notice-zone"><p class="status" id="notice" role="status"></p></div>
+<dialog id="reset-dialog">
+  <form method="dialog">
+    <h3>重設本堂課？</h3><p>會清除這台裝置上的投票和計時。</p>
+    <div class="row"><button class="outline" value="cancel" autofocus>取消</button><button class="primary" value="clear">重設本堂</button></div>
+  </form>
+</dialog>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const steps = ["開場回顧", "第一次投票", "電影回顧", "小組討論", "一句英文", "再投票"];
+const nextLabels = ["開始投票","回電影找證據","換個立場看","準備分享","再投一次","回到開場"];
+const options = [
+  {zh:"讓觀眾想繼續看",en:"Entertain the audience"},
+  {zh:"讓各區服從",en:"Make the districts obey"},
+  {zh:"讓大家看見都城的權力",en:"Show the Capitol’s power"}
+];
+const roleNames = ["都城觀眾", "各區家庭", "都城政府"];
+const scenes = [
+  {
+    name:"抽籤", en:"The Reaping",
+    fact:"妹妹被抽中，凱妮絲站出來代替她。",
+    question:"誰訂下抽籤規則？這條規則給了姊妹哪些選擇？",
+    roles:["你看到凱妮絲站出來，可能會注意她的勇敢。你還會注意到誰承受了壓力嗎？","如果被抽中的是你家的人，你最想知道什麼？你們能拒絕嗎？","為什麼要讓其他區也看見抽籤？你希望他們看完怎麼想或怎麼做？"],
+    line:"The Capitol sets the rules.", translation:"都城訂規則。"
+  },
+  {
+    name:"賽前訪問", en:"The Interview",
+    fact:"主持人提問，參賽者在觀眾面前回答。",
+    question:"主持人和參賽者，誰比較能決定觀眾會聽見什麼？",
+    roles:["聽完訪問，你可能會想支持誰？哪一句話或哪個反應影響你？","你希望家人在節目上說出什麼？他們可能有哪些話很難開口？","你為什麼把賽前訪問排進節目？你希望各區的人關注什麼？"],
+    line:"The host asks the questions.", translation:"主持人負責提問。"
+  },
+  {
+    name:"贊助物資", en:"Sponsor Gifts",
+    fact:"競技場外的贊助者可以送物資給參賽者。",
+    question:"誰能影響物資送給誰？得到或得不到物資，對參賽者有什麼差別？",
+    roles:["你如果能送一份物資，會根據什麼決定送給誰？你是從哪裡認識參賽者的？","如果你家的人缺物資，他們能靠什麼讓場外的人願意幫忙？","為什麼讓觀眾能用贊助影響比賽？這條規則會讓參賽者更在意什麼？"],
+    line:"Sponsors can send gifts.", translation:"贊助者可以送物資。"
+  }
+];
+const storageKey = "capitol-broadcast-lesson:v1";
+const duration = 20 * 60 * 1000;
+function initial(){
+  return {stage:0,scene:0,votes:[[],[]],clockLeft:duration,clockEnd:null};
+}
+function restore(){
+  const fallback = initial();
+  try {
+    const data = JSON.parse(localStorage.getItem(storageKey));
+    if (!data) return fallback;
+    return {
+      stage:Number.isInteger(data.stage) && data.stage >= 0 && data.stage < steps.length ? data.stage : 0,
+      scene:Number.isInteger(data.scene) && scenes[data.scene] ? data.scene : 0,
+      votes:[0,1].map((i) => Array.isArray(data.votes?.[i]) ? data.votes[i].filter((n) => Number.isInteger(n) && n >= 0 && n < options.length) : []),
+      clockLeft:Number.isFinite(data.clockLeft) && data.clockLeft >= 0 ? Math.min(duration,data.clockLeft) : duration,
+      clockEnd:Number.isFinite(data.clockEnd) ? data.clockEnd : null
+    };
+  } catch { return fallback; }
+}
+let state = restore();
+function save(){try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}}
+let noticeTimeout;
+function inform(message){
+  clearTimeout(noticeTimeout);
+  $("notice").textContent = message;
+  if(message) noticeTimeout=setTimeout(()=>{ $("notice").textContent=""; },2000);
+}
+function button(label, className){
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = className;
+  el.textContent = label;
+  return el;
+}
+const stepButtons = steps.map((label,i)=>{
+  const el = button(label,"step");
+  el.addEventListener("click",()=>showStage(i));
+  $("steps").append(el);
+  return el;
+});
+function showStage(index, focus = true){
+  if(index < 0 || index >= steps.length) return;
+  const previous = state.stage;
+  state.stage = index;
+  save();
+  document.querySelectorAll(".stage").forEach((stage,i)=>{
+    stage.hidden = i !== index;
+    stage.classList.toggle("from-back",index < previous);
+    stage.classList.toggle("enter",i === index);
+  });
+  stepButtons.forEach((el,i)=>{
+    if(i === index) el.setAttribute("aria-current","step");
+    else el.removeAttribute("aria-current");
+  });
+  $("progress").textContent = `${index+1} / ${steps.length}`;
+  $("prev").disabled = index === 0;
+  $("next").textContent = nextLabels[index];
+  if($("timeline-fill").style) $("timeline-fill").style.width = `${(index+1)/steps.length*100}%`;
+  if(focus){
+    inform("");
+    window.scrollTo(0,0);
+    const heading = document.querySelector(`[data-stage="${index}"] h1, [data-stage="${index}"] h2`);
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  }
+}
+$("prev").addEventListener("click",()=>showStage(state.stage-1));
+$("next").addEventListener("click",()=>showStage((state.stage+1)%steps.length));
+document.addEventListener("keydown",(event)=>{
+  if(event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented || $("reset-dialog").open || event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  if(event.key === "ArrowRight") showStage(state.stage+1);
+  if(event.key === "ArrowLeft") showStage(state.stage-1);
+});
+function reveal(buttonEl,target){
+  const open = target.hidden;
+  target.hidden = !open;
+  buttonEl.setAttribute("aria-expanded",String(open));
+  return open;
+}
+const recap = [
+  {prompt:"都城在什麼事件之後創辦飢餓遊戲？",answer:"各區曾起身反抗都城，最後戰敗。都城要求各區每年派人參賽，作為對反抗的懲罰。"},
+  {prompt:"每個行政區要派幾人？全國共選出幾位參賽者？",answer:"每年 12 個行政區各抽出一男一女，共 24 位參賽者。有人也可以自願代替被抽中的人。"},
+  {prompt:"按照原本的規則，怎樣才算贏？",answer:"原本只有最後活下來的一人能獲勝。想一想，誰有權改變勝出的條件？"},
+  {prompt:"誰看得到比賽？場外的人可以怎麼影響它？",answer:"賽事會全國直播。場外贊助者可以提供物資，讓獲得幫助的參賽者多一些生存機會。"}
+];
+const recapTabs=Array.from(document.querySelectorAll("[data-recap]"));
+function setRecap(index){
+  recapTabs.forEach((tab,i)=>tab.setAttribute("aria-pressed",String(i===index)));
+  $("recap-prompt").textContent=recap[index].prompt;
+  $("recap-answer").hidden=true;
+  $("recap-answer").textContent=recap[index].answer;
+  $("recap-reveal").setAttribute("aria-expanded","false");
+  $("recap-reveal").textContent="揭曉重點";
+}
+recapTabs.forEach((tab,i)=>tab.addEventListener("click",()=>setRecap(i)));
+$("recap-reveal").addEventListener("click",()=>{
+  const open=reveal($("recap-reveal"),$("recap-answer"));
+  $("recap-reveal").textContent=open?"收起重點":"揭曉重點";
+});
+$("hook").addEventListener("click",()=>{
+  const open=reveal($("hook"),$("hook-question"));
+  $("hook").textContent=open?"收起開場提問":"接到開場提問";
+  $("opening-slip").classList.toggle("is-revealed",open);
+  if(open) $("hook-question").scrollIntoView?.({block:"nearest"});
+});
+setRecap(0);
+const counters = [[],[]];
+function makePoll(round){
+  options.forEach((option,i)=>{
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `<div class="option" aria-hidden="true">${i+1}</div><h3>${option.zh}</h3><span class="en-note" lang="en">${option.en}</span><div class="tally"><span class="count"></span></div>`;
+    const add = button("＋1 票","primary");
+    add.setAttribute("aria-label",`投票給「${option.zh}」`);
+    add.addEventListener("click",()=>{
+      state.votes[round].push(i);
+      save();
+      updatePolls();
+      inform(`已記票。第 ${round+1} 輪共 ${state.votes[round].length} 票。`);
+    });
+    const tally = card.querySelector(".tally");
+    counters[round].push(tally.firstElementChild);
+    tally.append(add);
+    $(`poll-${round}`).append(card);
+  });
+}
+function totals(round){
+  return state.votes[round].reduce((counts,i)=>{counts[i]++;return counts;},[0,0,0]);
+}
+function updatePolls(){
+  counters.forEach((row,round)=>{
+    const counts = totals(round);
+    row.forEach((el,i)=>{
+      const value=`${counts[i]} 票`;
+      if(el.textContent === value) return;
+      el.textContent = value;
+      if(el.closest) el.closest(".card").classList.toggle("has-votes",counts[i]>0);
+      if(el.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        el.animate([{transform:"translateY(3px)",opacity:.64},{transform:"none",opacity:1}],{duration:240,easing:"ease-out"});
+    });
+    document.querySelector(`[data-undo="${round}"]`).disabled = !state.votes[round].length;
+  });
+  if(!$("comparison").hidden) renderComparison();
+}
+[0,1].forEach(makePoll);
+document.querySelectorAll("[data-undo]").forEach((el)=>{
+  el.addEventListener("click",()=>{
+    state.votes[Number(el.dataset.undo)].pop();
+    save();
+    updatePolls();
+    inform("已撤回上一票。");
+  });
+});
+function renderComparison(){
+  const first = totals(0);
+  const second = totals(1);
+  const scale = Math.max(1,...first,...second);
+  const bar = (label,count)=>`<div class="barline"><span>${label}</span><div class="rail" aria-hidden="true"><span style="width:${count/scale*100}%"></span></div><strong>${count} 票</strong></div>`;
+  $("comparison").innerHTML = `<h3>兩次投票結果</h3><p class="result-hint">第一次 ${state.votes[0].length} 票，第二次 ${state.votes[1].length} 票。</p>${
+    options.map((option,i)=>`<div class="result-row"><span class="result-label">${option.zh}</span><div class="barstack">${bar("第一次",first[i])}${bar("第二次",second[i])}</div></div>`).join("")
+  }`;
+}
+$("compare").addEventListener("click",()=>{
+  const open = reveal($("compare"),$("comparison"));
+  $("compare").textContent = open ? "收起投票比較" : "比較兩次投票";
+  if(open){
+    renderComparison();
+    $("comparison").scrollIntoView?.({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"nearest"});
+  }
+});
+const sceneButtons = [];
+let rolesOpen = [false,false,false];
+["review-scenes","group-scenes","share-scenes"].forEach((id)=>{
+  scenes.forEach((scene,i)=>{
+    const el = button(scene.name,"chip");
+    el.dataset.scene = String(i);
+    el.addEventListener("click",()=>{
+      if(state.scene === i) return;
+      state.scene = i;
+      rolesOpen = [false,false,false];
+      save();
+      renderScene();
+    });
+    sceneButtons.push(el);
+    $(id).append(el);
+  });
+});
+function renderScene(){
+  const scene = scenes[state.scene];
+  sceneButtons.forEach((el)=>el.setAttribute("aria-pressed",String(Number(el.dataset.scene)===state.scene)));
+  $("scene-detail").innerHTML = `<h3>${scene.name} <span class="en-note" lang="en">${scene.en}</span></h3><p>${scene.fact}</p><p class="scene-question">${scene.question}</p>`;
+  $("share-example").innerHTML = `<div class="english" lang="en">${scene.line}</div><p>${scene.translation}</p>`;
+  for(const panel of [$("scene-detail"),$("share-example")]){
+    if(panel.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      panel.animate([{opacity:.55,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:280,easing:"ease-out"});
+  }
+  $("role-content").replaceChildren(...roleNames.map((name,i)=>{
+    const wrap = document.createElement("article");
+    wrap.className = "role-wrap";
+    const el = button(name,"role-open");
+    const action = document.createElement("span");
+    action.textContent = rolesOpen[i] ? "收起提問" : "打開提問";
+    el.append(action);
+    const prompt = document.createElement("p");
+    prompt.id = `role-${i}`;
+    prompt.textContent = scene.roles[i];
+    prompt.hidden = !rolesOpen[i];
+    el.setAttribute("aria-expanded",String(rolesOpen[i]));
+    el.setAttribute("aria-controls",prompt.id);
+    el.addEventListener("click",()=>{
+      rolesOpen[i] = reveal(el,prompt);
+      action.textContent = rolesOpen[i] ? "收起提問" : "打開提問";
+    });
+    wrap.append(el,prompt);
+    return wrap;
+  }));
+}
+function remaining(){
+  return state.clockEnd === null ? state.clockLeft : Math.max(0,state.clockEnd-Date.now());
+}
+function updateClock(){
+  const left = remaining();
+  if(left === 0 && state.clockEnd !== null){
+    state.clockEnd = null;
+    state.clockLeft = 0;
+    save();
+    inform("小組討論時間到。");
+  }
+  const seconds = Math.ceil(left/1000);
+  $("clock").textContent = `${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;
+  $("clock-toggle").textContent = state.clockEnd !== null ? "暫停" : left === duration ? "開始" : "繼續";
+  $("clock-toggle").disabled = left === 0;
+  $("clock").closest?.(".clockbox").classList.toggle("is-running",state.clockEnd!==null);
+}
+$("clock-toggle").addEventListener("click",()=>{
+  if(state.clockEnd === null) state.clockEnd = Date.now()+state.clockLeft;
+  else {state.clockLeft = remaining(); state.clockEnd = null;}
+  save();
+  updateClock();
+});
+$("clock-reset").addEventListener("click",()=>{
+  state.clockEnd = null;
+  state.clockLeft = duration;
+  save();
+  updateClock();
+});
+$("fullscreen").addEventListener("click",async()=>{
+  try {
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    else inform("這個瀏覽器請用系統的全螢幕功能。");
+  } catch { inform("這個瀏覽器請用系統的全螢幕功能。"); }
+});
+document.addEventListener("fullscreenchange",()=>{
+  $("fullscreen").textContent = document.fullscreenElement ? "離開全螢幕" : "全螢幕";
+});
+$("reset").addEventListener("click",()=>{ $("reset-dialog").returnValue = ""; $("reset-dialog").showModal(); });
+$("reset-dialog").addEventListener("close",()=>{
+  if($("reset-dialog").returnValue !== "clear") return;
+  state = initial();
+  rolesOpen = [false,false,false];
+  setRecap(0);
+  if(!$("hook-question").hidden) $("hook").click();
+  $("comparison").hidden = true;
+  $("compare").setAttribute("aria-expanded","false");
+  $("compare").textContent = "比較兩次投票";
+  document.querySelectorAll("details").forEach((el)=>{el.open=false;});
+  renderScene();
+  updatePolls();
+  updateClock();
+  showStage(0);
+  inform("已重設本堂課。");
+});
+renderScene();
+updatePolls();
+updateClock();
+showStage(state.stage,false);
+setInterval(updateClock,500);
+</script>
+</body>
+</html>
